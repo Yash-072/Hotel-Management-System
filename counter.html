@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SereneDine - Counter</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .counter-container {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .section-box {
+            background: var(--soft-white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .billing-card {
+            border: 2px solid rgba(139, 90, 43, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .billing-card.ready {
+            border-color: #98FB98; /* Light green for completed */
+            background: rgba(152, 251, 152, 0.1);
+        }
+
+        .billing-card.ongoing {
+            border-color: #FFE4B5;
+        }
+
+        .billing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(139, 90, 43, 0.2);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .total-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--warm-brown);
+        }
+
+        .items-list {
+            list-style: none;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .items-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .btn-bill {
+            width: 100%;
+            background-color: var(--warm-brown);
+            font-size: 1.1rem;
+            padding: 14px;
+        }
+
+        .btn-bill:hover {
+            background-color: var(--dark-brown);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            SereneDine <span style="font-size: 1rem; font-weight:400;">| Counter Module</span>
+        </div>
+        <div class="flex align-center gap-2">
+            <span>Counter <span id="userNameDisplay"></span></span>
+            <button class="btn btn-outline" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <div class="counter-container animate-fade-in">
+        
+        <!-- Ready for Billing -->
+        <div class="section-box">
+            <h2>Ready for Billing</h2>
+            <p style="color: var(--light-brown); margin-bottom: 1.5rem;">Orders completed by Chef</p>
+            <div id="readyForBillingContainer">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+        <!-- Ongoing Orders View -->
+        <div class="section-box">
+            <h2>All Ongoing Orders</h2>
+            <p style="color: var(--light-brown); margin-bottom: 1.5rem;">Restaurant Overview</p>
+            <div id="ongoingOrdersContainer">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/counter.js"></script>
+</body>
+</html>

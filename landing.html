@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SereneDine - Welcome</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Landing Page Specific Styles */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(to bottom, var(--soft-white), var(--beige));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--warm-brown);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--light-brown);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-decor {
+            position: absolute;
+            opacity: 0.1;
+            mix-blend-mode: multiply;
+            width: 300px;
+            z-index: 1;
+        }
+
+        .hero-decor.left { top: -50px; left: -50px; transform: rotate(-15deg); }
+        .hero-decor.right { bottom: -50px; right: -50px; transform: rotate(15deg); }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .menu-category {
+            margin-bottom: 3rem;
+            background: var(--soft-white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .menu-category h2 {
+            font-size: 2rem;
+            color: var(--dark-brown);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px dashed rgba(139, 90, 43, 0.2);
+            padding-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item-card {
+            padding: 1.5rem;
+            border-radius: 15px;
+            background: var(--beige);
+            transition: var(--transition);
+        }
+
+        .menu-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            background: #fdf5e6;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--warm-brown);
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: var(--dark-brown);
+            font-size: 1.1rem;
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .badge-veg {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid green;
+            background: white;
+            position: relative;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .badge-veg::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: green;
+        }
+
+        .badge-nonveg {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid red;
+            background: white;
+            position: relative;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .badge-nonveg::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: red;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--light-brown);
+            border-top: 1px solid rgba(139, 90, 43, 0.1);
+            margin-top: 2rem;
+        }
+
+        /* Toggle Slider Styles */
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--warm-brown);
+            z-index: 10;
+            position: relative;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 80px;
+            height: 38px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #4caf50; /* Green for Veg */
+            transition: .4s;
+            border-radius: 34px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 30px;
+            width: 30px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        input:checked + .slider {
+            background-color: #f44336; /* Red for Non-Veg */
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(42px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            SereneDine
+        </div>
+    </nav>
+
+    <div class="hero animate-fade-in">
+        <img src="assets/images/coffee_cup.png" alt="" class="hero-decor left">
+        <img src="assets/images/plate.png" alt="" class="hero-decor right">
+        <h1>Welcome to SereneDine</h1>
+        <p>Experience the warmth of traditional Indian cuisine in a peaceful, relaxing ambiance. Explore our signature dishes below.</p>
+    </div>
+
+    <!-- Toggle Slider -->
+    <div class="toggle-container animate-fade-in">
+        <span id="labelVeg" style="color: #4caf50;">Pure Veg</span>
+        <label class="switch">
+            <input type="checkbox" id="vegToggle">
+            <span class="slider"></span>
+        </label>
+        <span id="labelNonVeg" style="color: #ccc;">Non-Veg</span>
+    </div>
+
+    <div class="menu-container animate-fade-in" id="landingMenuContainer">
+        <div style="text-align: center; color: var(--light-brown);">Loading Menu...</div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 SereneDine | A Peaceful Culinary Retreat</p>
+    </footer>
+
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+</html>

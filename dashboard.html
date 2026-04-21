@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SereneDine - Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            color: var(--light-brown);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .stat-card p {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-brown);
+        }
+
+        /* Collapsible Sections */
+        .collapsible {
+            background-color: var(--soft-white);
+            color: var(--warm-brown);
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 12px;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(139, 90, 43, 0.05);
+            transition: var(--transition);
+        }
+
+        .collapsible.active, .collapsible:hover {
+            background-color: #fcf9e8;
+        }
+
+        .collapsible:after {
+            content: '\002B';
+            color: var(--warm-brown);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .active:after {
+            content: "\2212";
+        }
+
+        .content {
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: transparent;
+        }
+
+        .content-inner {
+            padding: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--soft-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(139, 90, 43, 0.1);
+        }
+
+        th {
+            background-color: rgba(139, 90, 43, 0.05);
+            color: var(--warm-brown);
+            font-weight: 600;
+        }
+
+        .chart-container {
+            background: var(--soft-white);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 2rem;
+        }
+        
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            SereneDine <span style="font-size: 1rem; font-weight:400;">| Admin Dashboard</span>
+        </div>
+        <div class="flex align-center gap-2">
+            <a href="waiter.html" class="btn btn-outline" style="text-decoration: none; padding: 8px 16px;">Waiter</a>
+            <a href="kitchen.html" class="btn btn-outline" style="text-decoration: none; padding: 8px 16px;">Kitchen</a>
+            <a href="counter.html" class="btn btn-outline" style="text-decoration: none; padding: 8px 16px;">Counter</a>
+            <span style="margin-left: 1rem; border-left: 1px solid rgba(139, 90, 43, 0.2); padding-left: 1rem;">Welcome, <span id="userNameDisplay">Admin</span></span>
+            <button class="btn" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container animate-fade-in">
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="card stat-card">
+                <h3>Today's Orders</h3>
+                <p id="todayOrders">0</p>
+            </div>
+            <div class="card stat-card">
+                <h3>Today's Profit</h3>
+                <p id="todayProfit">₹0</p>
+            </div>
+            <div class="card stat-card">
+                <h3>Active Tables</h3>
+                <p id="activeTables">0</p>
+            </div>
+        </div>
+
+        <!-- Profit Graph -->
+        <div class="chart-container">
+            <h3>Profit Overview (Last 3 Days)</h3>
+            <canvas id="profitChart" height="80"></canvas>
+        </div>
+
+        <!-- Collapsible: Live Tables -->
+        <button class="collapsible">Live Tables Served</button>
+        <div class="content">
+            <div class="content-inner" id="liveTablesContent">
+                <!-- Tables populated by JS -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table No</th>
+                            <th>Status</th>
+                            <th>Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liveTablesBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Collapsible: Staff Management -->
+        <button class="collapsible">Staff Management</button>
+        <div class="content">
+            <div class="content-inner">
+                <div class="card mb-2">
+                    <h4>Add New Staff</h4>
+                    <form id="addStaffForm" class="flex gap-1 align-center mt-1">
+                        <input type="text" id="staffName" placeholder="Name" required>
+                        <input type="text" id="staffUser" placeholder="Username" required>
+                        <input type="password" id="staffPass" placeholder="Password" required>
+                        <select id="staffRole" required>
+                            <option value="">Select Role</option>
+                            <option value="waiter">Waiter</option>
+                            <option value="chef">Chef</option>
+                            <option value="counter">Counter</option>
+                        </select>
+                        <button type="submit" class="btn">Assign</button>
+                    </form>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

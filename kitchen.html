@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SereneDine - Kitchen</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .kitchen-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .kitchen-card {
+            background: var(--soft-white);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kitchen-card.status-pending {
+            border-color: #FFE4B5;
+        }
+        
+        .kitchen-card.status-process {
+            border-color: #87CEEB;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px dashed rgba(139, 90, 43, 0.1);
+        }
+
+        .table-no {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--warm-brown);
+        }
+
+        .order-items {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-items li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(139, 90, 43, 0.05);
+            font-size: 1.1rem;
+        }
+
+        .item-notes {
+            display: block;
+            font-size: 0.9rem;
+            color: #d9534f;
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-process { background-color: #87CEEB; color: #004D66; }
+        .btn-process:hover { background-color: #5abde6; }
+        
+        .btn-complete { background-color: #98FB98; color: #006400; }
+        .btn-complete:hover { background-color: #76e376; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            SereneDine <span style="font-size: 1rem; font-weight:400;">| Kitchen Module</span>
+        </div>
+        <div class="flex align-center gap-2">
+            <span>Chef <span id="userNameDisplay"></span></span>
+            <button class="btn btn-outline" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <div class="kitchen-container animate-fade-in">
+        <div class="flex justify-between align-center">
+            <h2>Active Orders</h2>
+            <div>
+                <span class="badge badge-pending">Pending</span>
+                <span class="badge badge-process" style="margin-left: 10px;">Under Process</span>
+            </div>
+        </div>
+        
+        <div class="orders-grid" id="kitchenOrdersContainer">
+            <!-- Kitchen orders populated here -->
+        </div>
+    </div>
+
+    <script src="js/supabaseClient.js"></script>
+    <script src="js/kitchen.js"></script>
+</body>
+</html>
