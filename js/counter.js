@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    const user = requireAuth(['counter', 'admin']);
-    if (!user) return;
 
     await loadCounterOrders();
 

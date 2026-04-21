@@ -1,7 +1,4 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    // Ensure admin role
-    const user = requireAuth(['admin']);
-    if (!user) return;
 
     // Initialize Collapsibles
     const coll = document.getElementsByClassName("collapsible");

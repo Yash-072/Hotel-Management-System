@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    const user = requireAuth(['chef', 'admin']);
-    if (!user) return;
 
     await loadKitchenOrders();
 

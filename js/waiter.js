@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', async () => {
-    const user = requireAuth(['waiter', 'admin']);
-    if (!user) return;
 
     let menuItems = [];
     let cart = []; // Array of { menuItem, quantity, notes }
@@ -215,7 +213,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 .insert([{
                     table_number: parseInt(tableNumber),
                     total_amount: totalAmount,
-                    waiter_id: user.id,
+                    waiter_id: null,
                     status: 'pending'
                 }])
                 .select()
